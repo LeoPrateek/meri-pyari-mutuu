@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meri Mutuu 🪔</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night-1:#160b28;
+    --night-2:#2a1440;
+    --night-3:#3a1d52;
+    --amber:#f3a75c;
+    --amber-deep:#e0863a;
+    --rose:#e88ba0;
+    --rose-deep:#d1637e;
+    --gold:#f4c77b;
+    --cream:#fdf3e7;
+    --star:#ffe9b8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Mukta', sans-serif;
+    background: radial-gradient(ellipse at 50% -10%, var(--night-3) 0%, var(--night-2) 45%, var(--night-1) 100%);
+    color:var(--cream);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+  }
+
+  /* starfield */
+  .sky{
+    position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+  }
+  .star{
+    position:absolute;
+    background:var(--star);
+    border-radius:50%;
+    animation:twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.25; }
+    50%{ opacity:1; }
+  }
+
+  .stage{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:540px;
+  }
+
+  .card{
+    background:linear-gradient(180deg, rgba(42,20,64,0.92) 0%, rgba(22,11,40,0.96) 100%);
+    border:1px solid rgba(244,199,123,0.25);
+    border-radius:26px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(244,199,123,0.06) inset;
+    padding:38px 30px;
+    position:relative;
+    animation:cardIn 0.55s ease;
+  }
+  @keyframes cardIn{
+    from{ opacity:0; transform:translateY(16px) scale(0.98); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-size:22px;
+    color:var(--amber);
+    text-align:center;
+    margin-bottom:2px;
+  }
+  h1.title{
+    font-family:'Noto Serif Devanagari', serif;
+    font-weight:700;
+    font-size:32px;
+    text-align:center;
+    color:var(--cream);
+    line-height:1.25;
+    margin-bottom:12px;
+  }
+  .subtext{
+    text-align:center;
+    font-size:15px;
+    color:#d8c3e0;
+    line-height:1.6;
+    margin-bottom:26px;
+  }
+
+  /* diya lamp */
+  .diya-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:22px;
+  }
+  .diya{
+    width:150px;
+    height:130px;
+    position:relative;
+    cursor:pointer;
+  }
+  .flame{
+    position:absolute;
+    left:50%;
+    top:14px;
+    transform:translateX(-50%);
+    width:16px;
+    height:26px;
+    background:radial-gradient(circle at 50% 70%, #fff3c4 0%, var(--amber) 55%, var(--amber-deep) 100%);
+    border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+    opacity:0;
+    transition:opacity 0.4s ease;
+    filter: drop-shadow(0 0 12px var(--amber));
+    animation:flicker 1.8s ease-in-out infinite;
+  }
+  .diya.lit .flame{ opacity:1; }
+  @keyframes flicker{
+    0%,100%{ transform:translateX(-50%) scaleY(1) scaleX(1); }
+    30%{ transform:translateX(-50%) scaleY(1.08) scaleX(0.94); }
+    60%{ transform:translateX(-50%) scaleY(0.92) scaleX(1.05); }
+  }
+  .diya-svg{
+    position:absolute;
+    bottom:0; left:0;
+    width:100%;
+  }
+  .diya-glow{
+    position:absolute;
+    top:0; left:50%; transform:translateX(-50%);
+    width:120px; height:120px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(243,167,92,0.35) 0%, transparent 70%);
+    opacity:0;
+    transition:opacity 0.5s ease;
+    pointer-events:none;
+  }
+  .diya.lit .diya-glow{ opacity:1; }
+  .diya-hint{
+    font-family:'Caveat', cursive;
+    font-size:18px;
+    color:var(--amber);
+    text-align:center;
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:0.6; }
+    50%{ opacity:1; }
+  }
+
+  .btn{
+    border:none;
+    cursor:pointer;
+    font-family:'Mukta', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    padding:14px 32px;
+    border-radius:999px;
+    background:linear-gradient(135deg, var(--amber), var(--rose-deep));
+    color:#2a1440;
+    box-shadow:0 12px 26px rgba(224,134,58,0.35);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn:active{ transform:translateY(0) scale(0.98); }
+  .btn:disabled{ opacity:0.35; cursor:not-allowed; box-shadow:none; }
+
+  .btn-secondary{
+    background:transparent;
+    border:1px solid rgba(244,199,123,0.4);
+    color:var(--gold);
+    padding:12px 22px;
+    border-radius:999px;
+    font-weight:700;
+    cursor:pointer;
+    font-family:'Mukta', sans-serif;
+  }
+  .btn-secondary:disabled{ opacity:0.3; cursor:not-allowed; }
+
+  /* constellation progress */
+  .constellation{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-bottom:24px;
+    flex-wrap:wrap;
+  }
+  .const-star{
+    width:11px; height:11px;
+    border-radius:50%;
+    background:rgba(244,199,123,0.2);
+    transition:all 0.4s ease;
+  }
+  .const-star.lit{
+    background:var(--star);
+    box-shadow:0 0 10px var(--star), 0 0 18px var(--amber);
+  }
+
+  /* question screen */
+  .q-number{
+    font-family:'Caveat', cursive;
+    font-size:19px;
+    color:var(--amber);
+    text-align:center;
+    margin-bottom:4px;
+  }
+  .q-text{
+    font-family:'Noto Serif Devanagari', serif;
+    font-weight:600;
+    font-size:21px;
+    text-align:center;
+    line-height:1.5;
+    margin-bottom:24px;
+    color:var(--cream);
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+  }
+  .option{
+    text-align:left;
+    padding:13px 16px;
+    border-radius:14px;
+    border:1px solid rgba(244,199,123,0.25);
+    background:rgba(255,255,255,0.03);
+    font-size:15px;
+    font-weight:500;
+    color:var(--cream);
+    cursor:pointer;
+    transition:all 0.18s ease;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Mukta', sans-serif;
+  }
+  .option:hover{
+    border-color:var(--amber);
+    background:rgba(243,167,92,0.08);
+  }
+  .option.selected{
+    border-color:var(--amber);
+    background:linear-gradient(135deg, rgba(243,167,92,0.18), rgba(232,139,160,0.18));
+    box-shadow:0 0 0 1px var(--amber) inset;
+  }
+  .option .letter{
+    font-weight:700;
+    color:var(--amber);
+    font-family:'Noto Serif Devanagari', serif;
+    flex-shrink:0;
+  }
+
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:26px;
+  }
+
+  /* final screen */
+  .final-lamp{
+    font-size:42px;
+    text-align:center;
+    margin-bottom:8px;
+  }
+  .summary-list{
+    margin-top:20px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    max-height:240px;
+    overflow-y:auto;
+    padding-right:4px;
+  }
+  .summary-item{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(244,199,123,0.15);
+    border-radius:12px;
+    padding:10px 14px;
+    font-size:13px;
+  }
+  .summary-item b{ color:var(--amber); }
+
+  .signature{
+    font-family:'Caveat', cursive;
+    font-size:29px;
+    text-align:center;
+    color:var(--amber);
+    margin-top:22px;
+  }
+
+  .send-box{
+    margin-top:22px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(244,199,123,0.2);
+    border-radius:16px;
+    padding:16px;
+  }
+  .send-box p{
+    font-size:13px;
+    color:#d8c3e0;
+    margin-bottom:10px;
+    text-align:center;
+  }
+  .link-box{
+    width:100%;
+    border-radius:12px;
+    border:1px solid rgba(244,199,123,0.3);
+    padding:12px;
+    font-family:'Mukta', sans-serif;
+    font-size:12px;
+    color:var(--cream);
+    background:rgba(0,0,0,0.25);
+    word-break:break-all;
+  }
+  .copy-btn{
+    margin-top:10px;
+    width:100%;
+    background:linear-gradient(135deg, var(--amber), var(--rose-deep));
+    color:#2a1440;
+    border:none;
+    padding:12px;
+    border-radius:999px;
+    font-weight:700;
+    font-family:'Mukta', sans-serif;
+    cursor:pointer;
+  }
+  .copy-btn.copied{
+    background:linear-gradient(135deg, #7fcf9a, #4fae72);
+    color:#0f2e1c;
+  }
+
+  /* results reveal view (for him) */
+  .results-badge{
+    font-family:'Caveat', cursive;
+    font-size:20px;
+    color:var(--amber);
+    text-align:center;
+    margin-bottom:2px;
+  }
+
+  @media (max-width:480px){
+    .card{ padding:28px 20px; }
+    h1.title{ font-size:26px; }
+    .q-text{ font-size:18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sky" id="sky"></div>
+
+<div class="stage">
+  <div class="card" id="card"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "मसँग हुँदा तिमीलाई सबैभन्दा सुरक्षित के कुराले महसुस गराउँछ?",
+    opts: ["मैले तिम्रो कुरा सुन्ने 🥺", "तिम्रो ख्याल राख्ने", "गाह्रो बेला तिम्रो साथ दिने", "बस्, म तिम्रो साथमा हुनु ❤️"]
+  },
+  {
+    q: "तिमी दुखी भएको बेला मबाट के चाहन्छौ?",
+    opts: ["“के भयो?” भनेर सोधेको", "चुपचाप अँगालो हालेको 🫂", "तिमीले नबोले पनि साथमा बसेको", "तिमीलाई हँसाउन खोजेको 😂"]
+  },
+  {
+    q: "हाम्रो relationship मा तिमीलाई सबैभन्दा important के लाग्छ?",
+    opts: ["Trust", "Understanding", "Respect", "यी सबै ❤️"]
+  },
+  {
+    q: "मेरो कुन सानो कुराले तिमीलाई सबैभन्दा धेरै खुशी बनाउँछ?",
+    opts: ["अचानक message गर्नु", "तिमीलाई सम्झेर केही गर्नु", "बिना कारण “माया गर्छु” भन्नु 🥹"]
+  },
+  {
+    q: "यदि तिम्रो दिन एकदम खराब भएको छ भने, म के गरूँ?",
+    opts: ["तिम्रो कुरा सुनूँ", "तिमीलाई भेट्न आऊँ", "तिमीलाई हँसाउन खोजूँ 😂", "“म छु नि” भनेर साथ दिऊँ ❤️"]
+  },
+  {
+    q: "तिमीलाई मेरो कुन habit secretly मन पर्छ? 😂",
+    opts: ["बारम्बार message गर्ने", "तिम्रो ख्याल राख्ने", "सानो कुरामा पनि याद गर्ने", "तिमीलाई जिस्काइरहने 😭❤️"]
+  },
+  {
+    q: "यदि हामीसँग एक दिन मात्र खाली छ भने, तिमी के गर्न चाहन्छौ?",
+    opts: ["सँगै खाना खान जाने 🍽️", "Long drive 🚗", "कतै घुम्न जाने 🌄", "कतै नजाने, बस् सँगै बस्ने 🫂"]
+  },
+  {
+    q: "हाम्रो relationship मा अलि बढी romance कसले सुरु गर्छ? 😏",
+    opts: ["तिमी", "म", "दुवै बराबर", "जसको mood पहिले आउँछ 😂❤️"]
+  },
+  {
+    q: "यदि मैले तिमीलाई नजिक तानेँ भने? 👀",
+    opts: ["लजाउँछु 🙈", "Hug गर्छु", "अझ नजिक आउँछु 😏", "“अब छोड्न पाइँदैन।” ❤️"]
+  },
+  {
+    q: "तिमीलाई मेरो कुन side बढी attractive लाग्छ?",
+    opts: ["Romantic me ❤️", "Caring me 🥹", "Confident me 😏", "Teasing me 🔥"]
+  }
+];
+const LETTERS = ["A","B","C","D"];
+
+let state = {
+  screen: "intro",
+  qIndex: 0,
+  answers: new Array(QUESTIONS.length).fill(null),
+  resultsData: null
+};
+
+const card = document.getElementById('card');
+
+function encodeAnswers(answers){
+  const json = JSON.stringify(answers);
+  return btoa(unescape(encodeURIComponent(json)));
+}
+function decodeAnswers(str){
+  const json = decodeURIComponent(escape(atob(str)));
+  return JSON.parse(json);
+}
+
+function checkForResults(){
+  const hash = window.location.hash;
+  if(hash.startsWith('#r=')){
+    try{
+      const data = decodeAnswers(hash.slice(3));
+      if(Array.isArray(data) && data.length === QUESTIONS.length){
+        state.resultsData = data;
+        state.screen = 'results';
+        return true;
+      }
+    }catch(e){}
+  }
+  return false;
+}
+
+function render(){
+  if(state.screen === "intro") renderIntro();
+  else if(state.screen === "question") renderQuestion();
+  else if(state.screen === "final") renderFinal();
+  else if(state.screen === "results") renderResults();
+}
+
+function renderIntro(){
+  card.innerHTML = `
+    <div class="diya-wrap">
+      <div class="eyebrow">एउटा सानो चिनो, तिम्रोलागि</div>
+      <h1 class="title">Meri Mutuu 🪔</h1>
+      <p class="subtext">दियो बालेर हेर त... केही प्रश्नहरू छन् हाम्रो बारेमा।</p>
+      <div class="diya" id="diya">
+        <div class="diya-glow"></div>
+        <div class="flame"></div>
+        <svg class="diya-svg" viewBox="0 0 150 70" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="75" cy="55" rx="70" ry="14" fill="#5a3a2e"/>
+          <path d="M10 40 Q75 75 140 40 L140 45 Q75 78 10 45 Z" fill="#7a4f3a"/>
+          <ellipse cx="75" cy="38" rx="55" ry="12" fill="#8a5c42"/>
+          <ellipse cx="75" cy="36" rx="45" ry="9" fill="#3d2418"/>
+        </svg>
+      </div>
+      <div class="diya-hint" id="diyaHint">दियोलाई छुनुहोस् 👆</div>
+      <button class="btn" id="startBtn" style="display:none;">सुरु गरौं ❤️</button>
+    </div>
+  `;
+  const diya = document.getElementById('diya');
+  const hint = document.getElementById('diyaHint');
+  const startBtn = document.getElementById('startBtn');
+  diya.addEventListener('click', () => {
+    diya.classList.add('lit');
+    hint.style.display = 'none';
+    setTimeout(() => { startBtn.style.display = 'inline-block'; }, 350);
+  });
+  startBtn.addEventListener('click', () => {
+    state.screen = "question";
+    state.qIndex = 0;
+    render();
+  });
+}
+
+function renderConstellation(){
+  let dots = '';
+  for(let i=0;i<QUESTIONS.length;i++){
+    dots += `<div class="const-star ${i < state.qIndex || (state.screen==='question' && state.answers[i]!==null) ? 'lit' : ''}"></div>`;
+  }
+  return `<div class="constellation">${dots}</div>`;
+}
+
+function renderQuestion(){
+  const idx = state.qIndex;
+  const q = QUESTIONS[idx];
+  const selected = state.answers[idx];
+
+  card.innerHTML = `
+    ${renderConstellation()}
+    <div class="q-number">प्रश्न ${idx+1} / ${QUESTIONS.length}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="options" id="optionsWrap">
+      ${q.opts.map((opt,i) => `
+        <button class="option ${selected===i ? 'selected':''}" data-i="${i}">
+          <span class="letter">${LETTERS[i]}.</span> <span>${opt}</span>
+        </button>
+      `).join('')}
+    </div>
+    <div class="nav-row">
+      <button class="btn-secondary" id="backBtn" ${idx===0 ? 'disabled' : ''}>← पछाडि</button>
+      <button class="btn" id="nextBtn" ${selected===null ? 'disabled' : ''}>${idx === QUESTIONS.length-1 ? 'सकियो 🪔' : 'अर्को →'}</button>
+    </div>
+  `;
+
+  document.querySelectorAll('.option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.answers[idx] = parseInt(btn.dataset.i);
+      render();
+    });
+  });
+  document.getElementById('backBtn').addEventListener('click', () => {
+    if(idx > 0){ state.qIndex--; render(); }
+  });
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    if(state.answers[idx] === null) return;
+    if(idx === QUESTIONS.length - 1){
+      state.screen = "final";
+      render();
+    } else {
+      state.qIndex++;
+      render();
+    }
+  });
+}
+
+function buildResultsLink(){
+  const encoded = encodeAnswers(state.answers);
+  const base = window.location.origin + window.location.pathname;
+  return base + '#r=' + encoded;
+}
+
+function renderFinal(){
+  const rows = QUESTIONS.map((q, i) => {
+    const a = state.answers[i];
+    return `<div class="summary-item"><b>${LETTERS[a]}.</b> ${q.opts[a]}</div>`;
+  }).join('');
+
+  const link = buildResultsLink();
+
+  card.innerHTML = `
+    <div class="final-lamp">🪔</div>
+    <h1 class="title">त्यही हो मेरो मुटू।</h1>
+    <p class="subtext">जवाफ दिएकोमा धन्यवाद, जान। हरेक जवाफले तिमीलाई अझ धेरै माया गर्न बाध्य पार्यो।</p>
+    <div class="summary-list">${rows}</div>
+    <div class="send-box">
+      <p>यो लिंक copy गरेर उसलाई पठाउनुहोस् 👇 — यसले तपाईंले छानेका जवाफहरू देखाउँछ</p>
+      <div class="link-box" id="linkBox">${link}</div>
+      <button class="copy-btn" id="copyBtn">Copy the results link 💌</button>
+    </div>
+    <div class="signature">Yours,<br>Mayalu ❤️</div>
+  `;
+
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', async () => {
+    try{
+      await navigator.clipboard.writeText(link);
+    }catch(e){
+      const range = document.createRange();
+      range.selectNode(document.getElementById('linkBox'));
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      document.execCommand('copy');
+      window.getSelection().removeAllRanges();
+    }
+    copyBtn.textContent = "Copied! ✔️";
+    copyBtn.classList.add('copied');
+    setTimeout(() => {
+      copyBtn.textContent = "Copy the results link 💌";
+      copyBtn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+function renderResults(){
+  const data = state.resultsData;
+  const rows = QUESTIONS.map((q, i) => {
+    const a = data[i];
+    return `<div class="summary-item"><b>${LETTERS[a]}.</b> ${q.opts[a]}</div>`;
+  }).join('');
+
+  card.innerHTML = `
+    <div class="results-badge">उसले छानेका जवाफहरू</div>
+    <h1 class="title">Meri Mutuu ले भनिन् 🪔</h1>
+    <div class="summary-list" style="max-height:340px;">${rows}</div>
+    <div class="signature">Yours,<br>Mayalu ❤️</div>
+  `;
+}
+
+// starfield
+function spawnStars(){
+  const sky = document.getElementById('sky');
+  for(let i=0;i<60;i++){
+    const el = document.createElement('div');
+    el.className = 'star';
+    const size = 1 + Math.random()*2;
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.left = Math.random()*100 + '%';
+    el.style.top = Math.random()*100 + '%';
+    el.style.animationDuration = (2 + Math.random()*3) + 's';
+    el.style.animationDelay = (Math.random()*3) + 's';
+    sky.appendChild(el);
+  }
+}
+spawnStars();
+if(!checkForResults()){
+  state.screen = "intro";
+}
+render();
+</script>
+</body>
+</html>
